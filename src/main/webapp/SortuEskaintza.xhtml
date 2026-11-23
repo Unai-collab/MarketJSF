@@ -10,7 +10,7 @@
 <h:body>
     <h2>Eskaintza berria sortu</h2>
 
-    <h:form id="sortuForm">
+    <h:form id="sortuForm" enctype="multipart/form-data">
         <h:panelGrid columns="3">
             <h:outputLabel for="tituloa" value="Izenburua:" />
             <h:inputText id="tituloa" value="#{sortuEskaintzaBean.tituloa}" required="true" 
@@ -30,10 +30,21 @@
             <h:outputLabel for="sellerEmail" value="Email seller:" />
             <h:inputText id="sellerEmail" value="#{sortuEskaintzaBean.sellerEmail}" required="true" />
             <h:message for="sellerEmail"/>
+            
+            
+            <h:outputLabel for="pubDate" value="Argitarapen Data (Fecha):" />
+            <p:datePicker id="pubDate" value="#{sortuEskaintzaBean.pubDate}" pattern="dd/MM/yyyy" showIcon="true" />
+            <h:message for="pubDate" style="color:red" />
+
+           
+            <h:outputLabel for="imageFile" value="Argazkia:" />
+            <h:inputFile id="imageFile" value="#{sortuEskaintzaBean.imageFile}" />
+            <h:message for="imageFile" style="color:red" />
         </h:panelGrid>
 
         <br/>
-        <h:commandButton value="Sortu Eskaintza" action="#{sortuEskaintzaBean.sortuEskaintza()}" />
+        <p:commandButton value="Sortu Eskaintza" action="#{sortuEskaintzaBean.sortuEskaintza()}" ajax="false" />
+        
         <br/><br/>
          <br/>
         <h:button value="Hasierara bueltatu" outcome="Hasiera.xhtml" />

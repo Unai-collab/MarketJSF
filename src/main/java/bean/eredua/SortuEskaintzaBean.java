@@ -1,9 +1,14 @@
 package bean.eredua;
 
+import java.io.File;
+import java.io.InputStream;
 import java.io.Serializable;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.util.Date;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
+import jakarta.servlet.http.Part;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 
@@ -21,8 +26,9 @@ public class SortuEskaintzaBean implements Serializable {
     private String deskripzioa;
     private int egoera = 1;
     private float prezioa;
-    private Date data;
-    private String sellerEmail = "seller3@gmail.com"; 
+    private Date pubDate=new Date();
+    private String sellerEmail = "seller3@gmail.com";
+    private transient Part imageFile;
 
     public SortuEskaintzaBean() {}
 
@@ -39,17 +45,27 @@ public class SortuEskaintzaBean implements Serializable {
     public float getPrezioa() { return prezioa; }
     public void setPrezioa(float prezioa) { this.prezioa = prezioa; }
 
-    public Date getData() { return data; }
-    public void setData(Date data) { this.data = data; }
+    public Date getPubDate() { return pubDate; }
+    public void setPubDate(Date data) { this.pubDate = data; }
 
     public String getSellerEmail() { return sellerEmail; }
     public void setSellerEmail(String sellerEmail) { this.sellerEmail = sellerEmail; }
+    
+    public Part getImageFile() { return imageFile; }
+    public void setImageFile(Part imageFile) { this.imageFile = imageFile; }
 
     // oferta egiteko
     public String sortuEskaintza() {
-        try {
+         File tempFile = null;
+    	try {
+    		if (imageFile != null && imageFile.getSize() > 0) {
+                tempFile = File.createTempFile("upload-", imageFile.getSubmittedFileName());
+                try (InputStream input = imageFile.getInputStream()) {
+                    Files.copy(input, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                }
+            }
             BLFacade facade = FacadeBean.getBusinessLogic();
-            facade.createSale(tituloa, deskripzioa, egoera, prezioa, data, sellerEmail, null);
+            facade.createSale(tituloa, deskripzioa, egoera, prezioa, pubDate, sellerEmail, tempFile);
             
             FacesContext.getCurrentInstance().addMessage(null, 
                 new FacesMessage(FacesMessage.SEVERITY_INFO, "Eskaintza ondo sortu da!", "Oferta ondo egin da."));
