@@ -56,10 +56,21 @@ public class SortuEskaintzaBean implements Serializable {
 
     // oferta egiteko
     public String sortuEskaintza() {
-         File tempFile = null;
+    	FacesContext context = FacesContext.getCurrentInstance(); 
+    	File tempFile = null;
     	try {
     		if (imageFile != null && imageFile.getSize() > 0) {
-                tempFile = File.createTempFile("upload-", imageFile.getSubmittedFileName());
+    			String realPath = context.getExternalContext().getRealPath("/resources/images/");
+                File uploadDir = new File(realPath);
+                if (!uploadDir.exists()) {
+                    uploadDir.mkdirs();
+                }
+
+                
+                String filename = imageFile.getSubmittedFileName();
+                tempFile = new File(uploadDir, filename);
+
+               
                 try (InputStream input = imageFile.getInputStream()) {
                     Files.copy(input, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 }
