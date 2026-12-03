@@ -2,7 +2,7 @@ package bean.eredua;
 
 import businessLogic.BLFacade;
 import businessLogic.BLFacadeImplementation;
-import dataAccess.DataAccess;
+import dataAccess.*;
 
 public class FacadeBean {
     private static BLFacade facadeInterface;
@@ -12,7 +12,7 @@ public class FacadeBean {
     public static BLFacade getBusinessLogic() {
         if (facadeInterface == null) {
             try {
-                facadeInterface = new BLFacadeImplementation(new DataAccess());
+                facadeInterface = new BLFacadeImplementation(new HibernateDataAccess());
                 System.out.println("--> FacadeBean: Negozioaren logika ondo sortu da.");
             } catch (Exception e) {
                 System.out.println("--> FacadeBean ERROR: " + e.getMessage());

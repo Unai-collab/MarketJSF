@@ -44,7 +44,7 @@ public class EskaintzakKontsultatuBean implements Serializable {
         this.aukeratutakoEskaintza = aukeratutakoEskaintza;
     }
 
-    // Método de acción para buscar ofertas
+    // Ofertzak ikusteko
     public String bilatu() {
         BLFacade facade = FacadeBean.getBusinessLogic();
         eskaintzak = facade.getSales(testua != null ? testua : "");
