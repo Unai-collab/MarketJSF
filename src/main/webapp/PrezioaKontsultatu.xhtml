@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+
+<h:head>
+	<title>Prezioa Kontsultatu - MarketJSF</title>
+</h:head>
+<h:body>
+	<h2>Prezioaren arabera bilatu</h2>
+
+	<h:form id="prezioaForm">
+		<h:panelGrid columns="4">
+			<h:outputLabel for="prezioa" value="Prezioa:" />
+			<h:inputText id="prezioa" value="#{prezioaKontsultatuBean.prezioa}" required="true" />
+			<h:commandButton value="Bilatu"
+				action="#{prezioaKontsultatuBean.bilatu()}" />
+			<h:message for="prezioa" style="color:red" />
+		</h:panelGrid>
+
+		<br />
+
+		<h3>Eskaintzak:</h3>
+		<p:dataTable id="taulaPrezioa"
+			value="#{prezioaKontsultatuBean.eskaintzak}" var="item"
+			selectionMode="single"
+			selection="#{prezioaKontsultatuBean.aukeratutakoEskaintza}"
+			rowKey="#{item.title}" border="1" style="width: 80%">
+
+			<p:column headerText="Izenburua">
+				<h:outputText value="#{item.title}" />
+			</p:column>
+
+			<p:column headerText="Prezioa">
+				<h:outputText value="#{item.price}" />
+			</p:column>
+
+			<p:column headerText="Argitarapen eguna">
+				<h:outputText value="#{item.publicationDate}">
+					<f:convertDateTime pattern="dd/MM/yyyy" />
+				</h:outputText>
+			</p:column>
+			<p:column>
+				<f:facet name="header">Akzioa</f:facet>
+				<h:commandButton value="Ikusi" action="#{prezioaKontsultatuBean.ikusiEskaintza(item)}" />
+			</p:column>
+		</p:dataTable>
+
+		<br />
+		<br />
+		<br />
+		<h:button value="Hasierara bueltatu" outcome="Hasiera.xhtml" />
+		<br />
+		<br />
+		<h:messages globalOnly="true" />
+	</h:form>
+</h:body>
+</html>

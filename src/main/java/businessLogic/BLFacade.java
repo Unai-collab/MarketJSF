@@ -5,6 +5,8 @@ import java.io.File;
 import java.util.Date;
 import java.util.List;
 
+
+
 import domain.Sale;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
@@ -37,7 +39,7 @@ public interface BLFacade {
 	 * @return collection of sales that contain desc 
 	 */
 	public List<Sale> getSales(String desc);
-
+	
 	/**
 	 * This method retrieves the products that contain a desc text in a title and the publicationDate today or before
 	 * 
@@ -45,13 +47,15 @@ public interface BLFacade {
 	 * @param pubDate the date of the publication date
 	 * @return collection of sales that contain desc and published before pubDate
 	 */
-	public List<Sale> getPublishedSales(String desc, Date pubDate);
+	
 
 	/**
 	 * This method calls the data access to initialize the database with some sellers and products.
 	 */
 	public void initializeBD();
+	public List<Sale> getPublishedSales(String desc, Date pubDate);
 
 	public Image downloadImage(String imageName);
+	public List<Sale> getSalesByPrice(float price);
 
 }

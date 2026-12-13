@@ -152,13 +152,32 @@ public class HibernateDataAccess {
         return res;
     }
 
+    public List<Sale> getSalesByPrice(float price) {
+        EntityManager em = JPAUtil.getEntityManager();
+        List<Sale> res = new ArrayList<Sale>();
+        try {
+            em.getTransaction().begin();
+            TypedQuery<Sale> query = em.createQuery("SELECT s FROM Sale s WHERE s.price = :price", Sale.class);
+            query.setParameter("price", price);
+            res = query.getResultList();
+            em.getTransaction().commit();
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            e.printStackTrace();
+        } finally {
+            em.close();
+        }
+        return res;
+    }
+
     public BufferedImage getFile(String fileName) {
         File file = new File(basePath + fileName);
         BufferedImage targetImg = null;
         try {
             targetImg = rescale(ImageIO.read(file));
         } catch (IOException ex) {
-            // Ignore
         }
         return targetImg;
     }

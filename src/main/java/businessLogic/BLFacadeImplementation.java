@@ -14,9 +14,6 @@ import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 
-/**
- * It implements the business logic.
- */
 public class BLFacadeImplementation implements BLFacade {
 	private static final String basePath = "src/main/resources/images/";
 	HibernateDataAccess dbManager;
@@ -31,49 +28,36 @@ public class BLFacadeImplementation implements BLFacade {
 		dbManager = da;
 	}
 
-	/**
-	 * {@inheritDoc}
-	 */
 	@Override
 	public Sale createSale(String title, String description, int status, float price, Date pubDate, String sellerEmail, File file)
 			throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
 		return dbManager.createSale(title, description, status, price, pubDate, sellerEmail, file);
 	}
 
-	/**
-	 * {@inheritDoc}
-	 */
 	@Override
 	public List<Sale> getSales(String desc) {
 		return dbManager.getSales(desc);
 	}
 
-	/**
-	 * {@inheritDoc}
-	 */
 	@Override
 	public List<Sale> getPublishedSales(String desc, Date pubDate) {
 		return dbManager.getPublishedSales(desc, pubDate);
 	}
 
-	/**
-	 * {@inheritDoc}
-	 */
+	@Override
+	public List<Sale> getSalesByPrice(float price) {
+		return dbManager.getSalesByPrice(price);
+	}
+
 	public BufferedImage getFile(String fileName) {
 		return dbManager.getFile(fileName);
 	}
 
-	/**
-	 * {@inheritDoc}
-	 */
 	@Override
 	public void initializeBD() {
 		dbManager.initializeDB();
 	}
 
-	/**
-	 * {@inheritDoc}
-	 */
 	@Override
 	public Image downloadImage(String imageName) {
 		File image = new File(basePath + imageName);

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core">
+
+<h:head>
+	<title>Eskaintzaren Xehetasunak - MarketJSF</title>
+</h:head>
+<h:body>
+	<h2>Eskaintzaren Xehetasunak</h2>
+
+	<h:panelGroup
+		rendered="#{prezioaKontsultatuBean.aukeratutakoEskaintza != null}">
+		<fieldset
+			style="width: 50%; padding: 20px; background-color: #f9f9f9;">
+			<legend>
+				<b>#{prezioaKontsultatuBean.aukeratutakoEskaintza.title}</b>
+			</legend>
+			<h:panelGrid columns="2" cellpadding="5">
+				<h:outputLabel value="Izenburua:" />
+				<h:outputText
+					value="#{prezioaKontsultatuBean.aukeratutakoEskaintza.title}"
+					style="font-weight:bold" />
+
+				<h:outputLabel value="Deskripzioa:" />
+				<h:outputText
+					value="#{prezioaKontsultatuBean.aukeratutakoEskaintza.description}" />
+
+				<h:outputLabel value="Prezioa:" />
+				<h:outputText
+					value="#{prezioaKontsultatuBean.aukeratutakoEskaintza.price} €" />
+
+				<h:outputLabel value="Egoera:" />
+				<h:outputText
+					value="#{prezioaKontsultatuBean.aukeratutakoEskaintza.status}" />
+
+				<h:outputLabel value="Argitarapen Data:" />
+				<h:outputText
+					value="#{prezioaKontsultatuBean.aukeratutakoEskaintza.publicationDate}">
+					<f:convertDateTime pattern="dd/MM/yyyy" />
+				</h:outputText>
+				<h:outputLabel value="Argazkia:" style="font-weight:bold;" />
+				<h:panelGroup>
+
+					<h:panelGroup
+						rendered="#{prezioaKontsultatuBean.aukeratutakoEskaintza.file != null}">
+						<img
+							src="#{request.contextPath}/resources/images/#{prezioaKontsultatuBean.aukeratutakoEskaintza.file}"
+							alt="Argazkia"
+							style="max-width: 250px; max-height: 250px; border: 1px solid #ccc; border-radius: 4px;" />
+					</h:panelGroup>
+
+					<h:outputText value="Ez dago argazkirik"
+						rendered="#{prezioaKontsultatuBean.aukeratutakoEskaintza.file == null}"
+						style="color: gray; font-style: italic;" />
+				</h:panelGroup>
+			</h:panelGrid>
+		</fieldset>
+	</h:panelGroup>
+
+	<br />
+	<h:button value="Atzera" outcome="PrezioaKontsultatu.xhtml" />
+</h:body>
+</html>
